@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>릴리엔의 드레스룸</title>
+<meta name="claude:search" content="공주 릴리엔과 남자주인공 노엘에게 머리, 의상, 왕관, 날개, 소품을 골라 입히는 옷입히기 게임. 마법진과 꽃잎이 펼쳐지는 변신 애니메이션이 있다. 무도회 초대장의 분위기에 맞춰 코디하면 별점과 도장을 받고, 완성한 모습은 앨범에 모으거나 사진으로 저장한다. 2000년대 순정만화풍 큰 눈 캐릭터와 분홍빛 보석함 화면. Dress-up game, magical girl transformation, 코디 게임.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+<section id="stage" aria-label="릴리엔">
+  <svg id="bg" class="ly" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+  <canvas id="fxB" class="ly" aria-hidden="true"></canvas>
+  <svg id="doll" class="ly" preserveAspectRatio="xMidYMax meet" role="img" aria-label="지금 코디한 릴리엔과 노엘의 모습"></svg>
+  <canvas id="fxF" class="ly" aria-hidden="true"></canvas>
+  <div id="cap" aria-live="polite"></div>
+  <div class="top"><h1>릴리엔의 <br>드레스룸</h1></div>
+  <div class="side" id="sl">
+    <button class="ic magic" id="magic"><svg viewBox="0 0 24 24"><path d="M4 20L14 10M16 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM6 4v4M4 6h4M19 14v4M17 16h4"/></svg>변신!</button>
+    <button class="ic" id="undo"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12"/></svg>취소</button>
+    <button class="ic" id="dice"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>랜덤</button>
+    <button class="ic" id="reset"><svg viewBox="0 0 24 24"><path d="M12 9V7a2.5 2.5 0 10-2.5-2.5M12 9L2 17a1.5 1.5 0 001 2.700h18a1.500 1.500 0 001-2.700z"/></svg>벗기</button>
+  </div>
+  <div class="side" id="sr">
+    <button class="ic" id="invite"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg>초대장</button>
+    <button class="ic" id="photo"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>사진</button>
+    <button class="ic" id="album"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M12 8h4"/></svg>앨범</button>
+    <button class="ic" id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path id="mute" d="M2 2l20 20" visibility="hidden"/></svg>소리</button>
+  </div>
+</section>
+<section id="closet" aria-label="옷장">
+  <div id="want" hidden><span id="wantT"></span><button id="go">출발!</button><button class="x" id="quit" aria-label="초대장 그만두기">그만</button></div>
+  <div id="row"><button id="who"></button><div id="tabs" role="tablist"></div></div>
+  <div id="cols" aria-label="색 고르기"></div>
+  <div id="items"></div>
+</section>
+</main>
+<div id="veil" hidden><div class="card" id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="art-base.js"></script>
+<script src="art-dress.js"></script>
+<script src="art-face.js"></script>
+<script src="art-items.js"></script>
+<script src="art-noel.js"></script>
+<script src="art-scene.js"></script>
+<script src="fx.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
